@@ -1,0 +1,106 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-navy: var(--navy);
+  --color-crimson: var(--crimson);
+  --color-gold: var(--gold);
+  --color-amber: var(--amber);
+  --color-cream: var(--cream);
+  --color-offwhite: var(--offwhite);
+  --color-charcoal: var(--charcoal);
+  --color-lightgrey: var(--lightgrey);
+  --color-terracotta: var(--terracotta);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --font-display: "Playfair Display", serif;
+  --font-script: "Dancing Script", cursive;
+  --font-body: "Lato", sans-serif;
+}
+
+:root {
+  --background: #FAF7F2;
+  --foreground: #1C1C1C;
+  --navy: #1a2744;
+  --crimson: #C0392B;
+  --gold: #C8962A;
+  --amber: #D4A017;
+  --cream: #F5F0E8;
+  --offwhite: #FAF7F2;
+  --charcoal: #1C1C1C;
+  --lightgrey: #E8E4DC;
+  --terracotta: #B94040;
+  --border: #E8E4DC;
+  --muted: #F5F0E8;
+  --muted-foreground: #666666;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    font-weight: 300;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+@utility font-script {
+  font-family: var(--font-script);
+}
+@utility font-body {
+  font-family: var(--font-body);
+}
+
+/* Azulejo tile divider — geometric Portuguese tile pattern */
+@utility azulejo-divider {
+  height: 36px;
+  background-color: var(--cream);
+  background-image:
+    linear-gradient(45deg, var(--navy) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--navy) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--terracotta) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--gold) 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+  border-top: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  opacity: 0.85;
+}
+
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.fade-in-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Infinite marquee scroll */
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-x 45s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
